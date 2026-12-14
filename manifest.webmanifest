@@ -1,0 +1,10 @@
+{
+  "name": "ShOpKU",
+  "short_name": "ShOpKU",
+  "description": "Beli produk & servis daripada usahawan OKU",
+  "start_url": "./index.html#/home",
+  "display": "standalone",
+  "background_color": "#F4F6F5",
+  "theme_color": "#0F766E",
+  "icons": [{ "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

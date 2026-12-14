@@ -1,0 +1,430 @@
+<title>ShOpKU BMC Sosial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a 13-block Social Business Model Canvas (BM only); clicking or presenting opens one full-screen slide per block. */
+:root {
+  --bg: #EEF3F1;
+  --surface: #FFFFFF;
+  --ink: #15211F;
+  --muted: #5A6966;
+  --line: #D5DFDC;
+  --brand: #0F766E;
+  --brand-soft: #D7F2EC;
+  --accent: #D9530C;
+  --accent-soft: #FDEADF;
+  --impact: #157A3A;
+  --impact-soft: #E0F3E6;
+  --chip: #F1F5F4;
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1715; --surface: #16221F; --ink: #E6EFEC; --muted: #9AABA7; --line: #2A3936;
+    --brand: #4FC7B6; --brand-soft: #173B36; --accent: #FF8A4C; --accent-soft: #3A2418;
+    --impact: #5FD68A; --impact-soft: #183223; --chip: #1F2D2A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1715; --surface: #16221F; --ink: #E6EFEC; --muted: #9AABA7; --line: #2A3936;
+  --brand: #4FC7B6; --brand-soft: #173B36; --accent: #FF8A4C; --accent-soft: #3A2418;
+  --impact: #5FD68A; --impact-soft: #183223; --chip: #1F2D2A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#s-title:focus { outline: none; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 22px; max-width: 1440px; margin: 0 auto; }
+
+/* Header */
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 .ku { color: var(--accent); }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--brand); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 8px 14px; font-weight: 700; color: var(--brand); min-height: 42px; }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--surface); }
+.btn { border: 0; border-radius: 12px; padding: 0 20px; min-height: 46px; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.btn-accent { background: var(--accent); color: var(--surface); }
+.btn-quiet { background: var(--surface); border: 1.5px solid var(--line); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Canvas */
+.canvas {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-areas:
+    "sr sr au au ji ji vs vs sb sb"
+    "sr sr au au ji ji ui ui sb sb"
+    "rk rk au au sa sa ui ui sc sc"
+    "rk rk au au sa sa vc vc sc sc"
+    "ks ks ks ks lb lb ah ah ah ah";
+}
+.band-label { grid-area: lb; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--impact); padding-top: 4px; }
+.block {
+  position: relative; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r);
+  padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 160px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.block:hover { border-color: var(--brand); transform: translateY(-2px); }
+.block .ic { font-size: 30px; line-height: 1; }
+.block .bt { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; padding-right: 28px; }
+.block .plus { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--muted); border: 1.5px solid var(--line); font-size: 16px; }
+.block .num { position: absolute; bottom: 12px; right: 14px; font-family: var(--display); font-weight: 800; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 14px; }
+.chips span { background: var(--chip); border-radius: 999px; padding: 5px 12px; font-size: 15px; font-weight: 600; }
+.block.vp { background: var(--brand-soft); border-color: var(--brand); }
+.block.vp .chips span, .block.cs .chips span, .block.social .chips span { background: var(--surface); }
+.block.cs { background: var(--accent-soft); }
+.block.social { background: var(--impact-soft); min-height: 0; }
+.block { min-height: 0; }
+.block.vp, .block.cs, .block.social { padding-block: 14px; }
+.sr { grid-area: sr; } .au { grid-area: au; } .ji { grid-area: ji; } .vs { grid-area: vs; } .ui { grid-area: ui; } .vc { grid-area: vc; } .sb { grid-area: sb; }
+.sc { grid-area: sc; } .rk { grid-area: rk; } .sa { grid-area: sa; } .ks { grid-area: ks; } .lb { grid-area: lb; } .ah { grid-area: ah; }
+.block .sub { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: -6px; }
+
+footer { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+footer a { color: var(--brand); font-weight: 700; }
+
+/* Slide overlay */
+.slide {
+  position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column;
+  padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.s-top { display: flex; align-items: center; gap: 16px; }
+.s-top .count { font-family: var(--display); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); transition: width .3s ease; }
+.mini { display: grid; grid-template-columns: repeat(10, 9px); grid-auto-rows: 7px; gap: 2px; flex-shrink: 0; }
+.mini i { background: var(--line); border-radius: 2px; }
+.mini i.on { background: var(--accent); }
+.icon-x { border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; width: 46px; height: 46px; font-size: 20px; flex-shrink: 0; margin-left: auto; }
+.s-main { flex: 1; display: flex; overflow-y: auto; padding-block: 16px; }
+.card { margin: auto; width: min(980px, 100%); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; }
+.card .left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.s-ic { font-size: 56px; line-height: 1; }
+.s-title { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5.2vw, 60px); line-height: 1; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.s-q { font-size: clamp(18px, 2vw, 22px); color: var(--muted); margin: 0; }
+.s-points { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.s-points li { font-size: clamp(19px, 2.2vw, 26px); font-weight: 600; line-height: 1.25; display: flex; gap: 14px; align-items: baseline; animation: rise .45s ease both; }
+.s-points li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); flex-shrink: 0; transform: translateY(-2px); }
+.s-points li:nth-child(2) { animation-delay: .12s; }
+.s-points li:nth-child(3) { animation-delay: .24s; }
+.hero { background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hero .v { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.hero .l { font-size: 18px; font-weight: 600; color: var(--muted); }
+.hero .ex { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.hero .ex.solo { margin: 0; padding: 0; border: 0; font-size: 17px; }
+.slide.social .hero .v { color: var(--impact); }
+.slide.social .s-points li::before { background: var(--impact); }
+.s-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.s-foot .keys { font-size: 13px; color: var(--muted); text-align: center; flex: 1; }
+.tag-est { font-size: 12px; color: var(--muted); }
+.det-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; }
+.det-toggle { align-self: flex-start; border: 1.5px solid var(--brand); color: var(--brand); background: transparent; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; min-height: 42px; }
+.det-toggle[aria-expanded="true"] { background: var(--brand); color: var(--surface); }
+.det-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.det-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.det-card b { font-size: 16px; color: var(--brand); }
+.slide.social .det-card b { color: var(--impact); }
+.det-card span { font-size: 15px; line-height: 1.45; }
+.det-table { overflow-x: auto; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; }
+.det-table table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.det-table td { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.det-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.det-table td.calc { color: var(--muted); }
+.det-table tr:last-child td { border-bottom: 0; font-weight: 800; color: var(--accent); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1000px) {
+  .canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "sb sc" "vs vc" "ui ji" "sa au" "sr rk" "ks ah" "lb lb"; }
+}
+@media (max-width: 760px) {
+  .card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .s-ic { font-size: 40px; }
+  .mini { display: none; }
+  .s-foot .keys { display: none; }
+}
+@media (max-width: 560px) {
+  .canvas { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sb" "sc" "vs" "vc" "ui" "ji" "sa" "au" "sr" "rk" "ks" "ah" "lb"; }
+  .hero { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: -6px 0 14px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid var(--line); }
+.legend .l-s { background: var(--impact-soft); } .legend .l-v { background: var(--brand-soft); } .legend .l-c { background: var(--accent-soft); }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>ShOp<span class="ku">KU</span> Kanvas Model Perniagaan Sosial</h1>
+    <div class="controls">
+      <button class="btn btn-accent" id="present">▶ <span>Mula Pembentangan</span></button>
+    </div>
+  </header>
+  <div class="legend">
+    <span><i class="l-s"></i>Nilai &amp; impak sosial</span>
+    <span><i class="l-v"></i>Nilai pelanggan</span>
+    <span><i class="l-c"></i>Segmen</span>
+    <span>Klik mana-mana kotak untuk butiran</span>
+  </div>
+
+  <main class="canvas" id="canvas" aria-label="Kanvas Model Perniagaan Sosial"></main>
+
+  <footer>
+    <span>Format: Social Business Model Canvas. Angka ialah anggaran pasukan untuk Tahun 1 dan perlu disahkan.</span>
+    <a href="https://claude.ai/artifact/YbYWfm3kSifCie33rCaY8n" target="_blank" rel="noopener">Buka aplikasi ShOpKU ↗</a>
+  </footer>
+</div>
+
+<section class="slide" id="slide" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden>
+  <div class="s-top">
+    <span class="count" id="s-count">1 / 13</span>
+    <div class="bar" id="s-bar-wrap"><i id="s-bar"></i></div>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+    <button class="icon-x" id="s-close" aria-label="Tutup">✕</button>
+  </div>
+  <div class="s-main"><div class="card" id="card"></div></div>
+  <div class="s-foot" id="s-foot">
+    <button class="btn btn-quiet" id="prev">← <span>Sebelum</span></button>
+    <span class="keys">← → atau Space · Esc untuk tamat · D = butiran</span>
+    <button class="btn btn-accent" id="next"><span>Seterusnya</span> →</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Presenting order = number on each block. cls: social (green), vp (teal), cs (orange).
+  const B = [
+    { id: "sb", cls: "cs", ic: "🤝", t: "Segmen Penerima Manfaat", sub: "Siapa yang kita bantu?",
+      q: "Siapa yang mendapat manfaat sosial?",
+      chips: ["Usahawan OKU", "Bakat servis OKU", "Disahkan NGO"],
+      pts: ["Usahawan OKU: kraf, makanan, jahitan", "Bakat OKU yang tawarkan servis rumah", "Direkrut & disahkan NGO rakan"],
+      hero: { v: "50", l: "OKU berpendapatan · Tahun 1" },
+      ex: "Mei Ling (OKU fizikal) menjual baju jahitannya sendiri." },
+
+    { id: "sc", cls: "cs", ic: "👥", t: "Segmen Pelanggan", sub: "Siapa yang membayar?",
+      q: "Siapa yang membeli dan membayar?",
+      chips: ["Pembeli bandar", "Keluarga sibuk", "Syarikat CSR", "NGO"],
+      pts: ["Pembeli dalam talian, 18–45 tahun", "Ibu bapa bekerja yang perlukan servis", "Syarikat CSR & NGO"],
+      hero: { v: "2,000", l: "pembeli aktif · Tahun 1" },
+      ex: "Nur Aisyah beli sambal & tempah lipat baju dalam satu aplikasi." },
+
+    { id: "vs", cls: "social", ic: "💚", t: "Cadangan Nilai Sosial", sub: "Termasuk nilai untuk OKU",
+      q: "Apakah perubahan sosial yang kita bawa?",
+      chips: ["Maruah", "Pendapatan tetap", "90% kepada OKU", "Mesra OKU"],
+      pts: ["OKU sebagai usahawan, bukan penerima bantuan", "Pendapatan tetap & kebebasan kewangan", "Akses pasaran + latihan, tanpa urus pemasaran"],
+      hero: { v: "90%", l: "hasil jualan terus kepada usahawan OKU" },
+      ex: "Encik Hafiz (Pekak) terima tempahan melalui chat sahaja." },
+
+    { id: "vc", cls: "vp", ic: "💎", t: "Cadangan Nilai Pelanggan", sub: "Kenapa pelanggan pilih kita?",
+      q: "Kenapa pelanggan pilih ShOpKU?",
+      chips: ["Disahkan NGO", "Impak jelas", "Laporan CSR"],
+      pts: ["Produk & servis tempatan berkualiti", "Setiap pembelian membantu seorang OKU", "Syarikat dapat CSR siap dengan laporan impak"],
+      ex: "Hamper Hari Raya korporat datang dengan laporan: 12 usahawan OKU disokong." },
+
+    { id: "ui", cls: "social", ic: "📏", t: "Ukuran Impak", sub: "Bagaimana kita tahu berjaya?",
+      q: "Bagaimana kita mengukur impak?",
+      chips: ["50 OKU", "≈RM380k dibayar", "≈RM630 sebulan"],
+      pts: ["50 OKU berpendapatan pada Tahun 1", "≈ RM380,000 dibayar kepada usahawan", "Purata ≈ RM630 sebulan setiap usahawan"],
+      hero: { v: "RM380k", l: "dibayar kepada usahawan OKU · Tahun 1" } },
+
+    { id: "ji", cls: "", ic: "🛠️", t: "Jenis Intervensi", sub: "Bentuk penyelesaian",
+      q: "Apakah bentuk intervensi kita?",
+      chips: ["Akses pasaran", "Latihan kemahiran", "Pengesahan NGO"],
+      pts: ["Berasaskan pasaran: jualan, bukan derma", "Latihan kemahiran perniagaan", "Lebihan dilabur semula ke Dana Bakat OKU"],
+      ex: "OKU menjual sendiri; ShOpKU jadi orang tengah yang dipercayai." },
+
+    { id: "sa", cls: "", ic: "📣", t: "Saluran", sub: "Bagaimana kita sampai?",
+      q: "Bagaimana pelanggan & OKU jumpa kita?",
+      chips: ["Aplikasi", "TikTok & IG", "Rangkaian NGO", "Pop-up"],
+      pts: ["Aplikasi & laman web ShOpKU", "Video kisah usahawan di TikTok & IG", "NGO, gerai pop-up & kampus"],
+      hero: { v: "8", l: "video kisah sebulan" },
+      ex: "Video 30 saat Kumar membuat lilin \"Kopi Ipoh\"." },
+
+    { id: "au", cls: "", ic: "⚙️", t: "Aktiviti Utama", sub: "Apa yang kita buat?",
+      q: "Apakah kerja utama kita?",
+      chips: ["Rekrut & sahkan", "Latihan", "Kawalan kualiti", "Urus pesanan", "Penceritaan"],
+      pts: ["Rekrut & sahkan bakat bersama NGO", "Latihan: gambar, harga, pembungkusan", "Kawalan kualiti, pesanan & laporan impak"],
+      hero: { v: "1 hari", l: "bengkel untuk setiap 10 bakat" } },
+
+    { id: "sr", cls: "", ic: "🧰", t: "Sumber Utama", sub: "Apa yang kita perlukan?",
+      q: "Apakah aset utama kita?",
+      chips: ["Aplikasi", "Data bakat", "Perjanjian NGO", "Pasukan"],
+      pts: ["Platform aplikasi ShOpKU", "Pangkalan data bakat OKU disahkan", "Pasukan teras 4 + 15 sukarelawan"] },
+
+    { id: "rk", cls: "", ic: "🏛️", t: "Rakan Kongsi & Pihak Berkepentingan", sub: "Siapa bersama kita?",
+      q: "Siapa yang membantu dan terkesan?",
+      chips: ["NGO OKU", "JKM", "Kurier", "Syarikat CSR", "Keluarga OKU"],
+      pts: ["NGO OKU & JKM: rekrut dan sahkan", "Kurier, gerbang bayaran, syarikat CSR", "Keluarga OKU, komuniti & penderma"] },
+
+    { id: "ks", cls: "", ic: "🧾", t: "Struktur Kos", sub: "Ke mana wang pergi?",
+      q: "Apakah kos utama kita?",
+      chips: ["Staf", "Pemasaran", "Gerbang bayaran", "Latihan", "Hosting"],
+      pts: ["Staf separuh masa (kos terbesar)", "Pemasaran & penceritaan", "Latihan, aplikasi & yuran bayaran"],
+      hero: { v: "RM8,800", l: "kos sebulan" } },
+
+    { id: "ah", cls: "", ic: "💰", t: "Aliran Hasil", sub: "Dari mana wang datang?",
+      q: "Bagaimana kita menjana hasil?",
+      chips: ["Komisen 10%", "Yuran servis 10%", "Pesanan CSR", "Geran"],
+      pts: ["Komisen 10% atas jualan produk", "Yuran 10% atas tempahan servis", "Pesanan CSR, geran & bengkel berbayar"],
+      hero: { v: "RM9,450", l: "hasil sebulan pada bulan 12" } },
+
+    { id: "lb", cls: "social", ic: "🌱", t: "Lebihan", sub: "Ke mana untung pergi?",
+      q: "Apa kita buat dengan lebihan?",
+      chips: ["30% Dana Bakat OKU", "70% kembangkan platform"],
+      pts: ["30% ke Dana Bakat OKU", "Latihan, alat bantuan & subsidi penghantaran", "70% untuk kembangkan platform"],
+      hero: { v: "30%", l: "lebihan ke Dana Bakat OKU" },
+      ex: "Dana membeli mesin jahit yang diubah suai untuk Mei Ling." },
+  ];
+
+  // Detail cards: [title, text]
+  const DET = {
+    sb: [["Usahawan produk", "OKU yang menghasilkan kraf, makanan dan jahitan."], ["Bakat servis", "Lipat baju, menggosok, kerja data dan servis rumah lain."],
+         ["Pengesahan", "Direkrut dan disahkan NGO rakan; kad OKU disemak dengan JKM."], ["Kawasan", "Fasa awal Lembah Klang; fasa 2 OKU di luar bandar."]],
+    sc: [["Pembeli dalam talian", "Penduduk bandar berumur 18–45 tahun yang suka produk tempatan."], ["Keluarga sibuk", "Ibu bapa bekerja di Lembah Klang yang perlukan servis rumah."],
+         ["Syarikat CSR", "Hamper dan hadiah korporat dengan laporan impak."], ["NGO", "Mahukan saluran jualan untuk penerima bantuan mereka."]],
+    vs: [["Maruah & keterlihatan", "OKU dikenali sebagai usahawan, bukan penerima bantuan."], ["Pendapatan tetap", "Aliran pesanan yang stabil membawa kebebasan kewangan."],
+         ["Untuk OKU", "Akses pasaran, 90% hasil jualan, latihan gambar, harga dan pembungkusan."], ["Aplikasi mesra OKU", "Chat teks, teks besar, kontras tinggi dan baca kuat."],
+         ["Privasi", "Jenis OKU dipaparkan hanya jika usahawan memilih untuk berkongsi."]],
+    vc: [["Kualiti", "Produk dan servis tempatan yang disahkan NGO."], ["Impak jelas", "Kaunter impak menunjukkan RM yang dijana untuk OKU."],
+         ["Kisah", "Setiap produk ada kisah usahawan di sebaliknya."], ["Syarikat", "Pembelian CSR yang siap, dengan laporan impak."], ["NGO", "Saluran jualan dan data impak untuk penerima bantuan."]],
+    ui: [["Cara mengukur", "Data jualan dalam aplikasi dan kaunter impak langsung."], ["Tinjauan usahawan", "Setiap 6 bulan: pendapatan dan keyakinan diri."]],
+    ji: [["Berasaskan pasaran", "OKU menjana pendapatan daripada jualan sebenar, bukan derma."], ["Pembinaan kapasiti", "Bengkel kemahiran perniagaan sebelum mula menjual."],
+         ["Kepercayaan", "Pengesahan NGO menjamin kualiti dan keaslian."], ["Kitaran semula", "Lebihan kembali kepada OKU melalui Dana Bakat OKU."]],
+    sa: [["Aplikasi & laman web", "Saluran utama untuk membeli dan menempah."], ["Media sosial", "Video kisah usahawan di TikTok dan Instagram."],
+         ["Rangkaian NGO", "Merekrut bakat dan mencapai komuniti OKU."], ["Gerai pop-up", "Cth. Hari OKU Antarabangsa, 3 Disember."], ["Kampus & korporat", "Universiti dan rakan syarikat."]],
+    au: [["Rekrut & sahkan", "Bersama NGO rakan."], ["Latihan", "Gambar produk, harga dan pembungkusan; bengkel 1 hari untuk setiap 10 bakat."],
+         ["Kawalan kualiti", "Semakan produk dan servis."], ["Operasi", "Penyelenggaraan aplikasi, pesanan dan tempahan."], ["Pemasaran", "Penceritaan dan pelaporan impak."]],
+    sr: [["Teknologi", "Platform aplikasi ShOpKU."], ["Data", "Pangkalan data bakat OKU yang telah disahkan."], ["Perjanjian", "Dengan NGO rakan."],
+         ["Jenama", "Jenama dan kisah usahawan."], ["Manusia", "Pasukan teras 4 orang dan 15 sukarelawan pelajar."]],
+    rk: [["NGO OKU", "Merekrut, melatih dan mengesahkan bakat."], ["JKM", "Pengesahan kad OKU."], ["Logistik", "Pos Malaysia, J&T, Lalamove."],
+         ["Pembayaran", "FPX dan e-dompet."], ["Penyokong", "Syarikat CSR, universiti dan sukarelawan."], ["Pihak berkepentingan", "Usahawan OKU, keluarga & penjaga, komuniti, penderma dan pemberi geran."]],
+    ks: [["Pulang modal", "Hasil ≈ RM9,450 berbanding kos ≈ RM8,800 sebulan menjelang akhir Tahun 1."]],
+    ah: [["Hasil lain", "Geran dan tajaan CSR, bengkel kemahiran berbayar."], ["Fasa 2", "Senarai \"Ditampilkan\" berbayar."]],
+    lb: [["Dana Bakat OKU (30%)", "Disimpan dalam dana khas setiap tahun."], ["Latihan & sijil", "Biayai kursus dan pensijilan."],
+         ["Alat bantuan", "Peralatan yang diubah suai untuk usahawan."], ["Subsidi penghantaran", "Bantu usahawan luar bandar bersaing dari segi kos."],
+         ["Pertumbuhan (70%)", "Lebih ramai bakat, lebih banyak NGO rakan, perluasan ke luar bandar."], ["Sasaran", "10 penerima dana pada Tahun 2."]],
+  };
+  // Tables: [item, calculation, value]
+  const TABLES = {
+    ui: [["OKU berpendapatan", "Tahun 1", "50 orang"], ["Dibayar kepada usahawan", "Tahun 1", "≈ RM380,000"], ["Purata setiap usahawan", "sebulan", "≈ RM630"],
+         ["Bakat dilatih", "5 bengkel", "50 orang"], ["Penerima Dana Bakat", "Tahun 2", "10 orang"]],
+    ah: [["Komisen produk", "1,500 × RM45 × 10%", "RM6,750"], ["Yuran servis", "400 × RM30 × 10%", "RM1,200"], ["Margin korporat", "15%", "RM1,500"], ["Jumlah sebulan", "", "RM9,450"]],
+    ks: [["Staf (2 separuh masa)", "", "RM4,000"], ["Pemasaran", "", "RM2,000"], ["Gerbang pembayaran", "~1.5%", "RM1,000"],
+         ["Latihan", "", "RM1,000"], ["Aplikasi & hosting", "", "RM800"], ["Jumlah sebulan", "", "RM8,800"]],
+  };
+  const AREAS = '"sr sr au au ji ji vs vs sb sb" "sr sr au au ji ji ui ui sb sb" "rk rk au au sa sa ui ui sc sc" "rk rk au au sa sa vc vc sc sc" "ks ks ks ks lb lb ah ah ah ah"';
+
+  const S = { cur: null, presenting: false, lastFocus: null, det: true };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("canvas"), slide = $("slide");
+  document.documentElement.lang = "ms";
+  $("mini").style.gridTemplateAreas = AREAS;
+
+  function detHtml(b) {
+    const cards = (DET[b.id] || []).map((d) => `<div class="det-card"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></div>`).join("");
+    const tb = TABLES[b.id] ? `<div class="det-table"><table>${TABLES[b.id].map((r) => `<tr><td>${esc(r[0])}</td><td class="calc">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</table></div>` : "";
+    if (!cards && !tb) return "";
+    return `<div class="det-wrap">
+      <button class="det-toggle" id="det-toggle" aria-expanded="${S.det}" aria-controls="det-body">${S.det ? "Sembunyi butiran ▴" : "Lihat butiran ▾"}</button>
+      <div id="det-body" ${S.det ? "" : "hidden"}><div style="display:flex;flex-direction:column;gap:10px">${tb}<div class="det-grid">${cards}</div></div></div>
+    </div>`;
+  }
+
+  function renderCanvas() {
+    canvas.innerHTML = B.map((b, i) =>
+      `<button class="block ${b.id} ${b.cls}" data-i="${i}" aria-label="${i + 1}. ${esc(b.t)}">
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="ic" aria-hidden="true">${b.ic}</span>
+        <span class="bt">${esc(b.t)}</span>
+        <span class="sub">${esc(b.sub)}</span>
+        <span class="chips">${b.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</span>
+        <span class="num" aria-hidden="true">${i + 1}</span>
+      </button>`).join("");
+    $("mini").innerHTML = B.map((b) => `<i style="grid-area:${b.id}"></i>`).join("");
+  }
+
+  function renderSlide() {
+    if (S.cur == null) return;
+    const b = B[S.cur];
+    slide.classList.toggle("social", b.cls === "social");
+    $("s-count").textContent = `${S.cur + 1} / ${B.length}`;
+    $("s-bar").style.width = ((S.cur + 1) / B.length * 100) + "%";
+    $("mini").querySelectorAll("i").forEach((el, i) => el.classList.toggle("on", i === S.cur));
+    const right = b.hero || b.ex ? `
+      <div class="hero">
+        ${b.hero ? `<span class="v">${esc(b.hero.v)}</span><span class="l">${esc(b.hero.l)}</span><span class="tag-est">(anggaran)</span>` : ""}
+        ${b.ex ? `<span class="ex${b.hero ? "" : " solo"}"><b>Contoh:</b> ${esc(b.ex)}</span>` : ""}
+      </div>` : "";
+    $("card").innerHTML = `
+      <div class="left">
+        <span class="s-ic" aria-hidden="true">${b.ic}</span>
+        <h2 class="s-title" id="s-title" tabindex="-1">${esc(b.t)}</h2>
+        <p class="s-q">${esc(b.q)}</p>
+        <ul class="s-points">${b.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>${right}${detHtml(b)}`;
+    $("card").parentElement.scrollTop = 0;
+    $("s-foot").hidden = !S.presenting;
+    $("s-bar-wrap").style.visibility = S.presenting ? "visible" : "hidden";
+    $("prev").disabled = S.cur === 0;
+    $("next").querySelector("span").textContent = S.cur === B.length - 1 ? "Selesai" : "Seterusnya";
+  }
+
+  function open(i) {
+    if (S.cur == null) S.lastFocus = document.activeElement;
+    S.cur = i;
+    slide.hidden = false;
+    renderSlide();
+    $("s-title").focus({ preventScroll: true });
+  }
+  function close() {
+    S.cur = null; S.presenting = false;
+    slide.hidden = true;
+    if (S.lastFocus && S.lastFocus.focus) S.lastFocus.focus({ preventScroll: true });
+  }
+  function go(d) {
+    const n = S.cur + d;
+    if (n < 0) return;
+    if (n >= B.length) { close(); return; }
+    open(n);
+  }
+  function toggleDet() {
+    S.det = !S.det;
+    const btn = $("det-toggle");
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", S.det);
+    btn.textContent = S.det ? "Sembunyi butiran ▴" : "Lihat butiran ▾";
+    $("det-body").hidden = !S.det;
+    if (S.det) $("det-body").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  canvas.addEventListener("click", (e) => { const el = e.target.closest(".block"); if (el) { S.det = true; open(Number(el.dataset.i)); } });
+  $("card").addEventListener("click", (e) => { if (e.target.closest("#det-toggle")) toggleDet(); });
+  $("present").addEventListener("click", () => { S.presenting = true; S.det = false; open(0); });
+  $("s-close").addEventListener("click", close);
+  $("next").addEventListener("click", () => go(1));
+  $("prev").addEventListener("click", () => go(-1));
+  document.addEventListener("keydown", (e) => {
+    if (S.cur == null) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "d" || e.key === "D") { e.preventDefault(); toggleDet(); return; }
+    if (!S.presenting) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.target.closest("button"))) { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+  });
+
+  renderCanvas();
+})();
+</script>

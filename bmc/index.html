@@ -1,0 +1,514 @@
+<title>ShOpKU Business Model Canvas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a keyword-only 9-block canvas plus a social band; clicking or presenting opens one big full-screen slide per block. */
+:root {
+  --bg: #EEF3F1;
+  --surface: #FFFFFF;
+  --ink: #15211F;
+  --muted: #5A6966;
+  --line: #D5DFDC;
+  --brand: #0F766E;
+  --brand-soft: #D7F2EC;
+  --accent: #D9530C;
+  --accent-soft: #FDEADF;
+  --impact: #157A3A;
+  --impact-soft: #E0F3E6;
+  --chip: #F1F5F4;
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1715; --surface: #16221F; --ink: #E6EFEC; --muted: #9AABA7; --line: #2A3936;
+    --brand: #4FC7B6; --brand-soft: #173B36; --accent: #FF8A4C; --accent-soft: #3A2418;
+    --impact: #5FD68A; --impact-soft: #183223; --chip: #1F2D2A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1715; --surface: #16221F; --ink: #E6EFEC; --muted: #9AABA7; --line: #2A3936;
+  --brand: #4FC7B6; --brand-soft: #173B36; --accent: #FF8A4C; --accent-soft: #3A2418;
+  --impact: #5FD68A; --impact-soft: #183223; --chip: #1F2D2A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#s-title:focus { outline: none; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 22px; max-width: 1440px; margin: 0 auto; }
+
+/* Header */
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 .ku { color: var(--accent); }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--brand); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 8px 14px; font-weight: 700; color: var(--brand); min-height: 42px; }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--surface); }
+.btn { border: 0; border-radius: 12px; padding: 0 20px; min-height: 46px; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.btn-accent { background: var(--accent); color: var(--surface); }
+.btn-quiet { background: var(--surface); border: 1.5px solid var(--line); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Canvas */
+.canvas {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-areas:
+    "kp kp ka ka vp vp cr cr cs cs"
+    "kp kp kr kr vp vp ch ch cs cs"
+    "co co co co co rs rs rs rs rs"
+    "lb lb lb lb lb lb lb lb lb lb"
+    "im im im im im su su su su su";
+}
+.band-label { grid-area: lb; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--impact); padding-top: 4px; }
+.block {
+  position: relative; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r);
+  padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 160px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.block:hover { border-color: var(--brand); transform: translateY(-2px); }
+.block .ic { font-size: 30px; line-height: 1; }
+.block .bt { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; padding-right: 28px; }
+.block .plus { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--muted); border: 1.5px solid var(--line); font-size: 16px; }
+.block .num { position: absolute; bottom: 12px; right: 14px; font-family: var(--display); font-weight: 800; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 14px; }
+.chips span { background: var(--chip); border-radius: 999px; padding: 5px 12px; font-size: 15px; font-weight: 600; }
+.block.vp { background: var(--brand-soft); border-color: var(--brand); }
+.block.vp .chips span, .block.cs .chips span, .block.social .chips span { background: var(--surface); }
+.block.cs { background: var(--accent-soft); }
+.block.social { background: var(--impact-soft); min-height: 0; }
+.block.co, .block.rs { min-height: 0; }
+.block.co, .block.rs, .block.social { padding-block: 14px; gap: 10px; }
+.kp { grid-area: kp; } .ka { grid-area: ka; } .kr { grid-area: kr; } .vp { grid-area: vp; } .cr { grid-area: cr; }
+.ch { grid-area: ch; } .cs { grid-area: cs; } .co { grid-area: co; } .rs { grid-area: rs; } .im { grid-area: im; } .su { grid-area: su; }
+
+footer { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+footer a { color: var(--brand); font-weight: 700; }
+
+/* Slide overlay */
+.slide {
+  position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column;
+  padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.s-top { display: flex; align-items: center; gap: 16px; }
+.s-top .count { font-family: var(--display); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); transition: width .3s ease; }
+.mini { display: grid; grid-template-columns: repeat(10, 9px); grid-auto-rows: 9px; gap: 2px; flex-shrink: 0; }
+.mini i { background: var(--line); border-radius: 2px; }
+.mini i.on { background: var(--accent); }
+.icon-x { border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; width: 46px; height: 46px; font-size: 20px; flex-shrink: 0; margin-left: auto; }
+.s-main { flex: 1; display: flex; overflow-y: auto; padding-block: 16px; }
+.card { margin: auto; width: min(980px, 100%); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; }
+.card .left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.s-ic { font-size: 56px; line-height: 1; }
+.s-title { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5.2vw, 60px); line-height: 1; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.s-q { font-size: clamp(18px, 2vw, 22px); color: var(--muted); margin: 0; }
+.s-points { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.s-points li { font-size: clamp(19px, 2.2vw, 26px); font-weight: 600; line-height: 1.25; display: flex; gap: 14px; align-items: baseline; animation: rise .45s ease both; }
+.s-points li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); flex-shrink: 0; transform: translateY(-2px); }
+.s-points li:nth-child(2) { animation-delay: .12s; }
+.s-points li:nth-child(3) { animation-delay: .24s; }
+.hero { background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hero .v { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.hero .l { font-size: 18px; font-weight: 600; color: var(--muted); }
+.hero .ex { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.hero .ex.solo { margin: 0; padding: 0; border: 0; font-size: 17px; }
+.slide.social .hero .v { color: var(--impact); }
+.slide.social .s-points li::before { background: var(--impact); }
+.s-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.s-foot .keys { font-size: 13px; color: var(--muted); text-align: center; flex: 1; }
+.tag-est { font-size: 12px; color: var(--muted); }
+.det-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; }
+.det-toggle { align-self: flex-start; border: 1.5px solid var(--brand); color: var(--brand); background: transparent; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; min-height: 42px; }
+.det-toggle[aria-expanded="true"] { background: var(--brand); color: var(--surface); }
+.det-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.det-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.det-card b { font-size: 16px; color: var(--brand); }
+.slide.social .det-card b { color: var(--impact); }
+.det-card span { font-size: 15px; line-height: 1.45; }
+.det-table { overflow-x: auto; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; }
+.det-table table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.det-table td { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.det-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.det-table td.calc { color: var(--muted); }
+.det-table tr:last-child td { border-bottom: 0; font-weight: 800; color: var(--accent); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1000px) {
+  .canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "cs vp" "ch cr" "rs kr" "ka kp" "co co" "lb lb" "im su"; }
+}
+@media (max-width: 760px) {
+  .card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .s-ic { font-size: 40px; }
+  .mini { display: none; }
+  .s-foot .keys { display: none; }
+}
+@media (max-width: 560px) {
+  .canvas { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cs" "vp" "ch" "cr" "rs" "kr" "ka" "kp" "co" "lb" "im" "su"; }
+  .block, .block.social, .block.co, .block.rs { min-height: 0; }
+  .hero { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>ShOp<span class="ku">KU</span> <span data-t="bmc">Kanvas Model Perniagaan</span></h1>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Bahasa / Language">
+        <button id="lang-ms" data-lang="ms" aria-pressed="true">BM</button>
+        <button id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="btn btn-accent" id="present">▶ <span data-t="present">Mula Pembentangan</span></button>
+    </div>
+  </header>
+
+  <main class="canvas" id="canvas" aria-label="Business Model Canvas"></main>
+
+  <footer>
+    <span data-t="foot">Angka ialah anggaran pasukan untuk Tahun 1.</span>
+    <a href="https://claude.ai/artifact/YbYWfm3kSifCie33rCaY8n" target="_blank" rel="noopener" data-t="app">Buka aplikasi ShOpKU ↗</a>
+  </footer>
+</div>
+
+<section class="slide" id="slide" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden>
+  <div class="s-top">
+    <span class="count" id="s-count">1 / 11</span>
+    <div class="bar" id="s-bar-wrap"><i id="s-bar"></i></div>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+    <button class="icon-x" id="s-close" aria-label="Tutup">✕</button>
+  </div>
+  <div class="s-main"><div class="card" id="card"></div></div>
+  <div class="s-foot" id="s-foot">
+    <button class="btn btn-quiet" id="prev">← <span data-t="prev">Sebelum</span></button>
+    <span class="keys"><span data-t="keys">← → atau Space · Esc untuk tamat</span> · <span data-t="keyD">D = butiran</span></span>
+    <button class="btn btn-accent" id="next"><span data-t="next">Seterusnya</span> →</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const UI = {
+    ms: { bmc: "Kanvas Model Perniagaan", present: "Mula Pembentangan", foot: "Angka ialah anggaran pasukan untuk Tahun 1.",
+          app: "Buka aplikasi ShOpKU ↗", prev: "Sebelum", next: "Seterusnya", done: "Selesai", keys: "← → atau Space · Esc untuk tamat",
+          social: "Tambahan perusahaan sosial", close: "Tutup", est: "anggaran", ex: "Dalam aplikasi",
+          more: "Lihat butiran ▾", less: "Sembunyi butiran ▴", keyD: "D = butiran" },
+    en: { bmc: "Business Model Canvas", present: "Start Presentation", foot: "Figures are the team's Year 1 estimates.",
+          app: "Open the ShOpKU app ↗", prev: "Previous", next: "Next", done: "Finish", keys: "← → or Space · Esc to end",
+          social: "Social enterprise extension", close: "Close", est: "estimate", ex: "In the app",
+          more: "More detail ▾", less: "Hide detail ▴", keyD: "D = detail" },
+  };
+
+  // Presenting order. Each block: 3 chips for the canvas, 3 short points + optional hero number for the slide.
+  const B = [
+    { id: "cs", ic: "👥", t: { ms: "Segmen Pelanggan", en: "Customer Segments" },
+      q: { ms: "Untuk siapa?", en: "Who is it for?" },
+      chips: { ms: ["Pembeli bandar", "Keluarga sibuk", "Syarikat CSR"], en: ["City shoppers", "Busy families", "CSR companies"] },
+      pts: { ms: ["Pembeli dalam talian, 18–45 tahun", "Ibu bapa bekerja yang perlukan servis", "Usahawan OKU & NGO di sisi penjual"],
+             en: ["Online shoppers aged 18–45", "Working parents who need services", "OKU makers & NGOs on the seller side"] },
+      hero: { v: "2,000", l: { ms: "pembeli aktif · Tahun 1", en: "active buyers · Year 1" } },
+      ex: { ms: "Nur Aisyah beli sambal & tempah lipat baju dalam satu aplikasi.", en: "Nur Aisyah buys sambal and books laundry folding in one app." } },
+
+    { id: "vp", ic: "💎", t: { ms: "Cadangan Nilai", en: "Value Propositions" },
+      q: { ms: "Kenapa pilih ShOpKU?", en: "Why choose ShOpKU?" },
+      chips: { ms: ["Disahkan NGO", "90% kepada OKU", "Mesra OKU"], en: ["NGO-verified", "90% to OKU", "OKU-friendly"] },
+      pts: { ms: ["Produk & servis tempatan berkualiti", "Setiap pembelian jadi pendapatan OKU", "Aplikasi mudah: teks, teks besar, baca kuat"],
+             en: ["Quality local products & services", "Every purchase becomes OKU income", "Easy app: text chat, large text, read-aloud"] },
+      hero: { v: "90%", l: { ms: "terus kepada usahawan OKU", en: "goes straight to the OKU maker" } },
+      ex: { ms: "Encik Hafiz (Pekak) terima tempahan melalui chat sahaja.", en: "Encik Hafiz (Deaf) takes bookings by chat only." } },
+
+    { id: "ch", ic: "📣", t: { ms: "Saluran", en: "Channels" },
+      q: { ms: "Bagaimana pelanggan jumpa kita?", en: "How do customers find us?" },
+      chips: { ms: ["Aplikasi", "TikTok & IG", "Rangkaian NGO"], en: ["App", "TikTok & IG", "NGO network"] },
+      pts: { ms: ["Aplikasi & laman web ShOpKU", "Video kisah usahawan", "NGO, gerai pop-up & kampus"],
+             en: ["ShOpKU app & website", "Maker story videos", "NGOs, pop-up booths & campuses"] },
+      hero: { v: "8", l: { ms: "video kisah sebulan", en: "story videos a month" } },
+      ex: { ms: "Video 30 saat Kumar membuat lilin \"Kopi Ipoh\".", en: "A 30-second video of Kumar making his \"Ipoh Coffee\" candle." } },
+
+    { id: "cr", ic: "💬", t: { ms: "Hubungan Pelanggan", en: "Customer Relationships" },
+      q: { ms: "Bagaimana mereka kembali?", en: "How do they come back?" },
+      chips: { ms: ["Kisah usahawan", "Butang Sokong", "Kaunter impak"], en: ["Maker stories", "Support button", "Impact counter"] },
+      pts: { ms: ["Setiap produk ada kisah", "Ikut & beri ulasan kepada usahawan", "Nampak impak setiap pembelian"],
+             en: ["Every product has a story", "Follow & review makers", "See the impact of every purchase"] },
+      hero: { v: "35%", l: { ms: "pembeli berulang (sasaran)", en: "repeat buyers (target)" } },
+      ex: { ms: "Selepas bayar: \"RM13.50 terus kepada Mak Ros\".", en: "After paying: \"RM13.50 goes straight to Mak Ros\"." } },
+
+    { id: "rs", ic: "💰", t: { ms: "Aliran Hasil", en: "Revenue Streams" },
+      q: { ms: "Dari mana duit masuk?", en: "Where does money come from?" },
+      chips: { ms: ["Komisen 10%", "Yuran servis", "Hamper korporat"], en: ["10% commission", "Service fees", "Corporate hampers"] },
+      pts: { ms: ["10% atas jualan produk", "10% atas tempahan servis", "Hamper CSR, geran & tajaan"],
+             en: ["10% of product sales", "10% of service bookings", "CSR hampers, grants & sponsors"] },
+      hero: { v: "RM9,450", l: { ms: "hasil sebulan · bulan 12", en: "revenue a month · month 12" } },
+      ex: { ms: "Sambal RM15: RM13.50 kepada Mak Ros, RM1.50 kepada ShOpKU.", en: "RM15 sambal: RM13.50 to Mak Ros, RM1.50 to ShOpKU." } },
+
+    { id: "kr", ic: "🧰", t: { ms: "Sumber Utama", en: "Key Resources" },
+      q: { ms: "Apa yang kita perlukan?", en: "What do we need?" },
+      chips: { ms: ["Aplikasi", "Rangkaian NGO", "Pasukan"], en: ["App", "NGO network", "Team"] },
+      pts: { ms: ["Platform aplikasi ShOpKU", "Bakat OKU yang disahkan NGO", "4 pengasas + 15 sukarelawan"],
+             en: ["The ShOpKU app platform", "NGO-verified OKU talent", "4 founders + 15 volunteers"] },
+      hero: null,
+      ex: { ms: "Setiap profil ada lencana \"Disahkan NGO\".", en: "Every profile carries a \"Verified by NGO\" badge." } },
+
+    { id: "ka", ic: "⚙️", t: { ms: "Aktiviti Utama", en: "Key Activities" },
+      q: { ms: "Apa kerja harian kita?", en: "What do we do daily?" },
+      chips: { ms: ["Rekrut bakat", "Latihan", "Kawalan kualiti"], en: ["Recruit talent", "Training", "Quality control"] },
+      pts: { ms: ["Rekrut & sahkan bakat bersama NGO", "Latih: gambar, harga, bungkusan", "Semak kualiti & urus pesanan"],
+             en: ["Recruit & verify talent with NGOs", "Train: photos, pricing, packaging", "Check quality & manage orders"] },
+      hero: { v: "10", l: { ms: "bakat setiap bengkel 1 hari", en: "talents per 1-day workshop" } },
+      ex: { ms: "Dapur Mak Ros dapat sijil MeSTI sebelum mula jual.", en: "Mak Ros's kitchen got MeSTI certified before she started selling." } },
+
+    { id: "kp", ic: "🤝", t: { ms: "Rakan Kongsi Utama", en: "Key Partners" },
+      q: { ms: "Siapa bantu kita?", en: "Who helps us?" },
+      chips: { ms: ["NGO OKU", "JKM", "Kurier & bayaran"], en: ["OKU NGOs", "JKM", "Couriers & payments"] },
+      pts: { ms: ["NGO: rekrut, latih, sahkan", "JKM: sahkan kad OKU", "Pos Malaysia, J&T, FPX, e-dompet"],
+             en: ["NGOs: recruit, train, verify", "JKM: verify the OKU card", "Pos Malaysia, J&T, FPX, e-wallets"] },
+      hero: { v: "5", l: { ms: "NGO rakan · Tahun 1", en: "partner NGOs · Year 1" } },
+      ex: null },
+
+    { id: "co", ic: "🧾", t: { ms: "Struktur Kos", en: "Cost Structure" },
+      q: { ms: "Ke mana duit keluar?", en: "Where does money go?" },
+      chips: { ms: ["Staf", "Pemasaran", "Aplikasi & latihan"], en: ["Staff", "Marketing", "App & training"] },
+      pts: { ms: ["Staf separuh masa: RM4,000", "Pemasaran: RM2,000", "Aplikasi, bayaran & latihan: RM2,800"],
+             en: ["Part-time staff: RM4,000", "Marketing: RM2,000", "App, payments & training: RM2,800"] },
+      hero: { v: "RM8,800", l: { ms: "kos sebulan · hampir pulang modal", en: "cost a month · near break-even" } },
+      ex: null },
+
+    { id: "im", ic: "🌱", social: true, t: { ms: "Impak Sosial", en: "Social Impact" },
+      q: { ms: "Apa yang berubah?", en: "What changes?" },
+      chips: { ms: ["Pendapatan OKU", "Maruah", "Inklusif"], en: ["OKU income", "Dignity", "Inclusion"] },
+      pts: { ms: ["OKU jadi usahawan, bukan penerima bantuan", "Pendapatan tetap setiap bulan", "Masyarakat lebih inklusif"],
+             en: ["OKU become entrepreneurs, not aid recipients", "Steady monthly income", "A more inclusive society"] },
+      hero: { v: "RM380k", l: { ms: "kepada 50 usahawan OKU · Tahun 1", en: "to 50 OKU makers · Year 1" } },
+      ex: { ms: "≈ RM630 sebulan bagi setiap usahawan.", en: "≈ RM630 a month for each maker." } },
+
+    { id: "su", ic: "🔁", social: true, t: { ms: "Pelaburan Semula", en: "Surplus Reinvestment" },
+      q: { ms: "Ke mana untung pergi?", en: "Where does profit go?" },
+      chips: { ms: ["Dana Bakat OKU", "Latihan", "Alat bantuan"], en: ["OKU Talent Fund", "Training", "Assistive tools"] },
+      pts: { ms: ["30% lebihan ke Dana Bakat OKU", "Latihan & pensijilan", "Alat bantuan & subsidi penghantaran"],
+             en: ["30% of surplus to the OKU Talent Fund", "Training & certification", "Assistive tools & delivery subsidies"] },
+      hero: { v: "30%", l: { ms: "lebihan dilabur semula", en: "of surplus reinvested" } },
+      ex: { ms: "Contoh: mesin jahit industri untuk Mei Ling.", en: "Example: an industrial sewing machine for Mei Ling." } },
+  ];
+
+  // Detail cards per block: [label BM, text BM, label EN, text EN]
+  const DET = {
+    cs: [
+      ["Pembeli bandar", "Pekerja muda 18–45 di bandar yang biasa membeli dalam talian dan mahu produk tempatan yang bermakna.", "City shoppers", "Young urban workers aged 18–45 who shop online and want meaningful local products."],
+      ["Keluarga sibuk", "Ibu bapa bekerja di Lembah Klang yang tiada masa untuk lipat baju, gosok atau cuci kereta.", "Busy families", "Working parents in the Klang Valley with no time for folding, ironing or car washing."],
+      ["Syarikat CSR", "Syarikat yang perlukan hamper, hadiah korporat dan aktiviti CSR yang boleh dilaporkan.", "CSR companies", "Companies that need hampers, corporate gifts and CSR activities they can report on."],
+      ["Usahawan OKU", "Penjual dan penyedia servis OKU yang ada kemahiran tetapi kurang akses pasaran.", "OKU makers", "OKU sellers and service providers with skills but little market access."],
+      ["NGO rakan", "NGO yang mahu penerima bantuan mereka berdikari melalui pendapatan sendiri.", "Partner NGOs", "NGOs that want their beneficiaries to become self-reliant through their own income."],
+    ],
+    vp: [
+      ["Untuk pembeli", "Produk & servis tempatan berkualiti, setiap penjual disahkan NGO.", "For buyers", "Quality local products & services, with every seller verified by an NGO."],
+      ["Impak yang nampak", "Selepas bayar, pembeli nampak berapa RM terus kepada usahawan.", "Visible impact", "After paying, buyers see exactly how much went to the maker."],
+      ["Untuk OKU", "Akses pasaran, pendapatan tetap dan 90% daripada setiap jualan.", "For OKU", "Market access, steady income and 90% of every sale."],
+      ["Aplikasi mesra OKU", "Chat teks (tiada panggilan), teks besar, kontras tinggi, baca kuat.", "OKU-friendly app", "Text chat (no calls), large text, high contrast, read-aloud."],
+      ["Untuk NGO", "Saluran jualan untuk penerima bantuan, serta data impak untuk laporan.", "For NGOs", "A sales channel for beneficiaries, plus impact data for reporting."],
+      ["Untuk syarikat", "Pembelian CSR siap sedia dengan laporan impak.", "For companies", "Ready-made CSR purchases with an impact report."],
+    ],
+    ch: [
+      ["Aplikasi ShOpKU", "Tempat utama membeli produk dan menempah servis.", "ShOpKU app", "The main place to buy products and book services."],
+      ["TikTok & Instagram", "Video pendek kisah usahawan, dengan pautan terus ke produk.", "TikTok & Instagram", "Short maker story videos that link straight to the product."],
+      ["Rangkaian NGO", "NGO berkongsi ShOpKU kepada ahli, penderma dan sukarelawan mereka.", "NGO network", "NGOs share ShOpKU with their members, donors and volunteers."],
+      ["Gerai pop-up", "Gerai di bazar dan acara seperti Hari OKU Antarabangsa (3 Dis).", "Pop-up booths", "Booths at bazaars and events like the International Day of Persons with Disabilities (3 Dec)."],
+      ["Kampus & korporat", "Program di universiti dan jualan terus kepada syarikat.", "Campuses & companies", "University programmes and direct sales to companies."],
+    ],
+    cr: [
+      ["Kisah usahawan", "Setiap produk ada kisah pembuatnya, jadi pembeli rasa terhubung.", "Maker stories", "Every product carries its maker's story, so buyers feel connected."],
+      ["Butang Sokong", "Pembeli ikut usahawan kegemaran dan tahu bila ada produk baharu.", "Support button", "Buyers follow favourite makers and hear about new products."],
+      ["Ulasan & bintang", "Ulasan membina kepercayaan pembeli baharu.", "Reviews & stars", "Reviews build trust with new buyers."],
+      ["Kaunter impak", "Jumlah RM yang dijana untuk OKU dipaparkan secara langsung.", "Impact counter", "The total RM earned for OKU is shown live."],
+      ["Ganjaran setia", "Diskaun atau penghantaran percuma untuk pembeli berulang.", "Loyalty rewards", "Discounts or free delivery for repeat buyers."],
+      ["Chat sokongan", "Bantuan pantas dalam aplikasi jika ada masalah.", "Chat support", "Quick in-app help if something goes wrong."],
+    ],
+    rs: [
+      ["Komisen produk", "10% daripada setiap jualan; 90% kepada usahawan.", "Product commission", "10% of each sale; 90% goes to the maker."],
+      ["Yuran servis", "10% daripada setiap tempahan servis.", "Service fee", "10% of each service booking."],
+      ["Pesanan korporat", "Hamper & hadiah CSR dengan margin 15%.", "Corporate orders", "CSR hampers & gifts at a 15% margin."],
+      ["Geran & tajaan", "Dana permulaan daripada geran perusahaan sosial dan penaja CSR.", "Grants & sponsors", "Seed money from social-enterprise grants and CSR sponsors."],
+      ["Bengkel & iklan", "Bengkel berbayar dan senarai \"Ditampilkan\" (fasa 2).", "Workshops & ads", "Paid workshops and \"Featured\" listings (phase 2)."],
+    ],
+    kr: [
+      ["Platform aplikasi", "Aplikasi web ShOpKU untuk jualan, tempahan dan profil usahawan.", "App platform", "The ShOpKU web app for sales, bookings and maker profiles."],
+      ["Rangkaian NGO", "Perjanjian dengan NGO yang merekrut dan mengesahkan bakat.", "NGO network", "Agreements with NGOs that recruit and verify talent."],
+      ["Pangkalan data bakat", "Senarai usahawan OKU yang telah disahkan.", "Talent database", "The list of verified OKU makers."],
+      ["Kisah & jenama", "Kisah sebenar usahawan ialah aset pemasaran utama kita.", "Stories & brand", "Real maker stories are our main marketing asset."],
+      ["Pasukan", "4 pengasas dan 15 sukarelawan pelajar.", "Team", "4 founders and 15 student volunteers."],
+    ],
+    ka: [
+      ["Rekrut & sahkan", "Bersama NGO, kenal pasti bakat OKU dan sahkan kad OKU.", "Recruit & verify", "With NGOs, find OKU talent and verify their OKU card."],
+      ["Latihan", "Bengkel 1 hari: gambar produk, harga, pembungkusan.", "Training", "1-day workshop: product photos, pricing, packaging."],
+      ["Kawalan kualiti", "Semak produk dan servis sebelum disenaraikan.", "Quality control", "Check products and services before they are listed."],
+      ["Urus pesanan", "Selaras penghantaran dan tempahan bersama usahawan.", "Manage orders", "Coordinate deliveries and bookings with makers."],
+      ["Pemasaran", "Hasilkan video kisah dan urus media sosial.", "Marketing", "Produce story videos and run social media."],
+    ],
+    kp: [
+      ["NGO OKU", "Rekrut, latih dan sahkan usahawan.", "OKU NGOs", "Recruit, train and verify makers."],
+      ["JKM", "Jabatan Kebajikan Masyarakat: pengesahan kad OKU.", "JKM", "Social Welfare Department: OKU card verification."],
+      ["Kurier", "Pos Malaysia, J&T dan Lalamove untuk penghantaran.", "Couriers", "Pos Malaysia, J&T and Lalamove for delivery."],
+      ["Gerbang pembayaran", "FPX dan e-dompet untuk bayaran yang selamat.", "Payment gateway", "FPX and e-wallets for secure payment."],
+      ["Syarikat CSR", "Pembeli korporat dan penaja.", "CSR companies", "Corporate buyers and sponsors."],
+      ["Universiti", "Sukarelawan pelajar untuk gambar, video dan latihan.", "Universities", "Student volunteers for photos, videos and training."],
+    ],
+    co: [
+      ["Staf", "2 staf separuh masa untuk operasi dan khidmat pelanggan.", "Staff", "2 part-time staff for operations and customer service."],
+      ["Pemasaran", "Iklan media sosial, video kisah dan gerai.", "Marketing", "Social media ads, story videos and booths."],
+      ["Aplikasi & hosting", "Pembangunan dan penyelenggaraan aplikasi.", "App & hosting", "Building and maintaining the app."],
+      ["Gerbang pembayaran", "Kira-kira 1.5% setiap transaksi.", "Payment gateway", "About 1.5% per transaction."],
+      ["Latihan", "Bengkel untuk usahawan baharu.", "Training", "Workshops for new makers."],
+    ],
+    im: [
+      ["Pendapatan", "Purata ≈ RM630 sebulan bagi setiap usahawan.", "Income", "About RM630 a month for each maker."],
+      ["Berdikari", "Kurang bergantung pada bantuan kebajikan.", "Independence", "Less reliance on welfare aid."],
+      ["Maruah", "Jenis OKU dipaparkan hanya jika usahawan memilih.", "Dignity", "A maker's disability is shown only if they choose."],
+      ["Keterlihatan", "Masyarakat melihat OKU sebagai usahawan berkemahiran.", "Visibility", "The public sees OKU as skilled entrepreneurs."],
+      ["KPI", "OKU berpendapatan, RM dibayar, tempahan servis, pembeli berulang.", "KPIs", "OKU earning, RM paid, service bookings, repeat buyers."],
+    ],
+    su: [
+      ["Dana Bakat OKU", "30% lebihan disimpan dalam dana khas setiap tahun.", "OKU Talent Fund", "30% of surplus goes into a dedicated fund each year."],
+      ["Latihan & sijil", "Biayai kursus dan pensijilan seperti MeSTI.", "Training & certificates", "Pays for courses and certification such as MeSTI."],
+      ["Alat bantuan", "Peralatan yang diubah suai, cth. mesin jahit untuk Mei Ling.", "Assistive tools", "Adapted equipment, e.g. a sewing machine for Mei Ling."],
+      ["Subsidi penghantaran", "Bantu usahawan luar bandar bersaing dari segi kos.", "Delivery subsidies", "Helps rural makers compete on cost."],
+      ["Sasaran", "10 penerima dana pada Tahun 2.", "Target", "10 fund recipients in Year 2."],
+    ],
+  };
+  // Breakdown tables: [item BM, item EN, calculation, RM a month]
+  const TABLES = {
+    rs: [["Komisen produk", "Product commission", "1,500 × RM45 × 10%", "RM6,750"], ["Yuran servis", "Service fees", "400 × RM30 × 10%", "RM1,200"],
+         ["Margin korporat", "Corporate margin", "15%", "RM1,500"], ["Jumlah sebulan", "Total a month", "", "RM9,450"]],
+    co: [["Staf (2 separuh masa)", "Staff (2 part-time)", "", "RM4,000"], ["Pemasaran", "Marketing", "", "RM2,000"], ["Gerbang pembayaran", "Payment gateway", "~1.5%", "RM1,000"],
+         ["Latihan", "Training", "", "RM1,000"], ["Aplikasi & hosting", "App & hosting", "", "RM800"], ["Jumlah sebulan", "Total a month", "", "RM8,800"]],
+  };
+  const en = () => S.lang === "en";
+  function detHtml(b) {
+    const cards = (DET[b.id] || []).map((d) => `<div class="det-card"><b>${esc(en() ? d[2] : d[0])}</b><span>${esc(en() ? d[3] : d[1])}</span></div>`).join("");
+    const tb = TABLES[b.id] ? `<div class="det-table"><table>${TABLES[b.id].map((r) => `<tr><td>${esc(en() ? r[1] : r[0])}</td><td class="calc">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</table></div>` : "";
+    return `<div class="det-wrap">
+      <button class="det-toggle" id="det-toggle" aria-expanded="${S.det}" aria-controls="det-body">${esc(S.det ? t("less") : t("more"))}</button>
+      <div id="det-body" ${S.det ? "" : "hidden"}><div style="display:flex;flex-direction:column;gap:10px">${tb}<div class="det-grid">${cards}</div></div></div>
+    </div>`;
+  }
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("shopku-bmc." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("shopku-bmc." + k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
+  };
+  const S = { lang: store.get("lang", "ms"), cur: null, presenting: false, lastFocus: null, det: true };
+  const t = (k) => UI[S.lang][k];
+  const L = (o) => o[S.lang];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("canvas"), slide = $("slide");
+
+  // tiny map of the canvas, same areas as the big grid
+  $("mini").style.gridTemplateAreas = '"kp kp ka ka vp vp cr cr cs cs" "kp kp kr kr vp vp ch ch cs cs" "co co co co co rs rs rs rs rs" "im im im im im su su su su su"';
+
+  function renderCanvas() {
+    canvas.innerHTML = B.map((b, i) =>
+      (b.id === "im" ? `<div class="band-label">${esc(t("social"))}</div>` : "") +
+      `<button class="block ${b.id}${b.social ? " social" : ""}" data-i="${i}" aria-label="${i + 1}. ${esc(L(b.t))}">
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="ic" aria-hidden="true">${b.ic}</span>
+        <span class="bt">${esc(L(b.t))}</span>
+        <span class="chips">${L(b.chips).map((c) => `<span>${esc(c)}</span>`).join("")}</span>
+        <span class="num" aria-hidden="true">${i + 1}</span>
+      </button>`).join("");
+    $("mini").innerHTML = B.map((b, i) => `<i style="grid-area:${b.id}" class="${i === S.cur ? "on" : ""}"></i>`).join("");
+  }
+
+  function renderSlide() {
+    if (S.cur == null) return;
+    const b = B[S.cur];
+    slide.classList.toggle("social", !!b.social);
+    $("s-count").textContent = `${S.cur + 1} / ${B.length}`;
+    $("s-bar").style.width = ((S.cur + 1) / B.length * 100) + "%";
+    $("mini").querySelectorAll("i").forEach((el, i) => el.classList.toggle("on", i === S.cur));
+    const right = b.hero || b.ex ? `
+      <div class="hero">
+        ${b.hero ? `<span class="v">${esc(b.hero.v)}</span><span class="l">${esc(L(b.hero.l))}</span><span class="tag-est">(${esc(t("est"))})</span>` : ""}
+        ${b.ex ? `<span class="ex${b.hero ? "" : " solo"}"><b>${esc(t("ex"))}:</b> ${esc(L(b.ex))}</span>` : ""}
+      </div>` : "";
+    $("card").innerHTML = `
+      <div class="left">
+        <span class="s-ic" aria-hidden="true">${b.ic}</span>
+        <h2 class="s-title" id="s-title" tabindex="-1">${esc(L(b.t))}</h2>
+        <p class="s-q">${esc(L(b.q))}</p>
+        <ul class="s-points">${L(b.pts).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>${right}${detHtml(b)}`;
+    $("card").parentElement.scrollTop = 0;
+    $("s-foot").hidden = !S.presenting;
+    $("s-bar-wrap").style.visibility = S.presenting ? "visible" : "hidden";
+    $("prev").disabled = S.cur === 0;
+    $("next").querySelector("span").textContent = S.cur === B.length - 1 ? t("done") : t("next");
+    $("s-close").setAttribute("aria-label", t("close"));
+  }
+
+  function open(i) {
+    if (S.cur == null) S.lastFocus = document.activeElement;
+    S.cur = i;
+    slide.hidden = false;
+    renderSlide();
+    $("s-title").focus({ preventScroll: true });
+  }
+  function close() {
+    S.cur = null; S.presenting = false;
+    slide.hidden = true;
+    if (S.lastFocus && S.lastFocus.focus) S.lastFocus.focus({ preventScroll: true });
+  }
+  function go(d) {
+    const n = S.cur + d;
+    if (n < 0) return;
+    if (n >= B.length) { close(); return; }
+    open(n);
+  }
+
+  function applyLang() {
+    document.documentElement.lang = S.lang;
+    document.querySelectorAll("[data-t]").forEach((el) => { const v = UI[S.lang][el.dataset.t]; if (v) el.textContent = v; });
+    $("lang-ms").setAttribute("aria-pressed", S.lang === "ms");
+    $("lang-en").setAttribute("aria-pressed", S.lang === "en");
+    renderCanvas();
+    renderSlide();
+  }
+
+  function toggleDet() {
+    S.det = !S.det;
+    const btn = $("det-toggle");
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", S.det);
+    btn.textContent = S.det ? t("less") : t("more");
+    $("det-body").hidden = !S.det;
+    if (S.det) $("det-body").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  canvas.addEventListener("click", (e) => { const el = e.target.closest(".block"); if (el) { S.det = true; open(Number(el.dataset.i)); } });
+  $("card").addEventListener("click", (e) => { if (e.target.closest("#det-toggle")) toggleDet(); });
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { S.lang = b.dataset.lang; store.set("lang", S.lang); applyLang(); }));
+  $("present").addEventListener("click", () => { S.presenting = true; S.det = false; open(0); });
+  $("s-close").addEventListener("click", close);
+  $("next").addEventListener("click", () => go(1));
+  $("prev").addEventListener("click", () => go(-1));
+  document.addEventListener("keydown", (e) => {
+    if (S.cur == null) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "d" || e.key === "D") { e.preventDefault(); toggleDet(); return; }
+    if (!S.presenting) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.target.closest("button"))) { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+  });
+
+  applyLang();
+})();
+</script>

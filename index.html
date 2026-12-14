@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ShOpKU</title>
+  <meta name="description" content="ShOpKU — Beli produk & servis daripada usahawan OKU">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="stage">
+    <aside class="stage-info">
+      <h1>ShOp<span>KU</span></h1>
+      <p><b>Platform jualan & servis untuk usahawan OKU.</b><br>
+        NGO rakan kongsi merekrut dan mengesahkan bakat OKU; ShOpKU mempamerkan produk mereka (gaya marketplace) dan servis harian seperti lipat baju, jahitan dan cuci kereta.</p>
+      <p>Cuba: buka produk → tambah ke troli → tempah servis Lipat Baju → daftar keluar. Tukar <b>BM/EN</b> dan <b>Aa</b> (teks besar) di bahagian atas.</p>
+      <p class="note">Prototaip Keusahawanan Sosial (Tugasan 1). Semua nama, NGO dan produk ialah contoh rekaan. Tiada bayaran sebenar.</p>
+    </aside>
+
+    <div class="phone">
+      <a class="sr-only" href="#view">Skip to content</a>
+      <header class="topbar" id="top"></header>
+      <main id="view" tabindex="-1"></main>
+      <nav class="bottomnav" aria-label="Main">
+        <a href="#/home" data-nav="home"><span class="ic" aria-hidden="true">🏠</span><span class="lbl">Utama</span></a>
+        <a href="#/services" data-nav="services"><span class="ic" aria-hidden="true">🛎️</span><span class="lbl">Servis</span></a>
+        <a href="#/talents" data-nav="talents"><span class="ic" aria-hidden="true">🤝</span><span class="lbl">Bakat</span></a>
+        <a href="#/cart" data-nav="cart"><span class="ic" aria-hidden="true">🛒</span><span class="lbl">Troli</span><span class="bubble" id="cart-bubble" hidden>0</span></a>
+        <a href="#/profile" data-nav="profile"><span class="ic" aria-hidden="true">👤</span><span class="lbl">Profil</span></a>
+      </nav>
+      <div class="onboard" id="onboard" hidden role="dialog" aria-modal="true" aria-label="ShOpKU"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
